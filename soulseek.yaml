@@ -16,5 +16,5 @@ services:
     restart: always
     user: '568:1000'
     volumes:
-      - /mnt/Main/Docker/soulseek-data:/app
+      - /your/soulseek/data/folder:/app
       - /your/navidrome/music/folder:/music
