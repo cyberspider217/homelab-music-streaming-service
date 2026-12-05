@@ -1,0 +1,20 @@
+networks:
+  default:
+    external: True
+    name: home_net
+services:
+  slskd:
+    container_name: slskd
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_SLSK_USERNAME=<YOUR_USERNAME_HERE>
+      - SLSKD_SLSK_PASSWORD=<YOUR_PASSWORD_HERE>
+      - SLSKD_DOWNLOADS_DIR=/music
+      - SLSKD_SHARED_DIR=/music
+      - SLSKD_SLSK_CONNECTION_TIMEOUT=100000
+    image: slskd/slskd:latest
+    restart: always
+    user: '568:1000'
+    volumes:
+      - /mnt/Main/Docker/soulseek-data:/app
+      - /your/navidrome/music/folder:/music
