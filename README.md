@@ -14,3 +14,6 @@ Given Navidrome doesn't have a built in downloader (and likely will never have o
 
 # Why do this? 
 This project was primarily made to mitigate the issue of major streaming services removing users' favorite songs/movies/tv shows from their services without explanation, where users cannot bring them back in a meaningful timeframe. 
+
+# How do I install this? 
+Create the Docker network home_net and simply create the two containers using the two yaml files. 
