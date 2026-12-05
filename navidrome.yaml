@@ -1,0 +1,18 @@
+networks:
+  default:
+    external: True
+    name: home_net
+services:
+  navidrome:
+    environment:
+      ND_AGENTS: apple-music
+      ND_COVERARTPRIORITY: cover.*,folder.*,front.*,embedded,external
+      ND_LYRICSPRIORITY: .ttml,.yaml,.yml,.elrc,.lrc,.srt,.txt,embedded,nd-lyrics
+      ND_PLUGINS_ENABLED: True
+      ND_PLUGINS_FOLDER: /data/plugins/
+      ND_SCANNER_PURGEMISSING: always
+    image: deluan/navidrome:latest
+    restart: unless-stopped
+    volumes:
+      - /my/data/folder:/data
+      - /my/music/folder:/music:ro
